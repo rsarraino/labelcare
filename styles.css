@@ -1,0 +1,259 @@
+:root {
+  color-scheme: light;
+  --bg: #f3f7fb;
+  --surface: #ffffff;
+  --surface-alt: #eef4ff;
+  --text: #14213d;
+  --muted: #5c6b85;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --success-bg: #e8fff3;
+  --success-text: #0f7a43;
+  --border: #d9e2f2;
+  --shadow: 0 18px 40px rgba(20, 33, 61, 0.08);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #eef4ff 0%, #f8fbff 100%);
+  color: var(--text);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 480px);
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.hero {
+  padding: 12px 4px 20px;
+}
+
+.hero__badge {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: var(--primary-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.hero p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.content {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+.section-heading__eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.capture-actions {
+  display: grid;
+  gap: 12px;
+}
+
+.upload-button,
+.primary-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  border-radius: var(--radius-md);
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+}
+
+.upload-button {
+  background: var(--surface-alt);
+  color: var(--primary-dark);
+  border: 1px dashed #9db7f5;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: #fff;
+}
+
+.primary-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.preview-container {
+  margin-top: 16px;
+  min-height: 220px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+  background: #f9fbff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  text-align: center;
+  color: var(--muted);
+}
+
+.preview-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.preview-container.has-image {
+  padding: 0;
+  border-style: solid;
+}
+
+.preview-container.has-image img {
+  display: block;
+}
+
+.preview-container.has-image p {
+  display: none;
+}
+
+.tips-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.status-message {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: #f6f8fc;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.result-container.hidden {
+  display: none;
+}
+
+.result-pill-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.result-pill {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: 1px solid #d7e4ff;
+}
+
+.result-pill__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.result-details {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.result-details h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.result-details p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .app-shell {
+    width: min(100%, 860px);
+    padding: 32px 24px 56px;
+  }
+
+  .content {
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: start;
+  }
+
+  .capture-card,
+  .result-card {
+    grid-column: span 2;
+  }
+
+  .capture-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2.6rem;
+  }
+}
+
+/* Made with Bob */

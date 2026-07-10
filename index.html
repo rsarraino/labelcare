@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leitor de Etiquetas</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <img src="https://bob.ibm.com/icon.svg" width="32" height="32" alt="IBM Bob" />
+        <h1 class="logo">Leitor de Etiquetas</h1>
+        <h2>Feito com IBM Bob</h2>
+      </header>
+
+      <main class="content">
+        <section class="card capture-card">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow">Captura</span>
+            <h2>Fotografe ou envie uma imagem</h2>
+          </div>
+
+          <div class="capture-actions">
+            <label class="upload-button" for="imageInput">
+              <span>Selecionar foto</span>
+              <input
+                id="imageInput"
+                type="file"
+                accept="image/*"
+                capture="environment"
+              />
+            </label>
+            <button id="analyzeButton" class="primary-button" disabled>
+              Analisar etiqueta
+            </button>
+          </div>
+
+          <div id="previewContainer" class="preview-container is-empty">
+            <p>Nenhuma imagem selecionada ainda.</p>
+            <img id="previewImage" alt="Pré-visualização da etiqueta" />
+          </div>
+        </section>
+
+        <section class="card tips-card">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow">Dica</span>
+            <h2>Como melhorar a leitura</h2>
+          </div>
+          <ul class="tips-list">
+            <li>Use boa iluminação.</li>
+            <li>Centralize a etiqueta na foto.</li>
+            <li>Evite sombras e dobras.</li>
+          </ul>
+        </section>
+
+        <section class="card result-card">
+          <div class="section-heading">
+            <span class="section-heading__eyebrow">Resultado</span>
+            <h2>Resumo da lavagem</h2>
+          </div>
+
+          <div id="statusMessage" class="status-message">
+            Envie uma imagem para começar.
+          </div>
+
+          <div id="resultContainer" class="result-container hidden">
+            <div class="result-pill-grid">
+              <div class="result-pill">
+                <span class="result-pill__label">Lavar</span>
+                <strong id="washInstruction">-</strong>
+              </div>
+              <div class="result-pill">
+                <span class="result-pill__label">Secar</span>
+                <strong id="dryInstruction">-</strong>
+              </div>
+              <div class="result-pill">
+                <span class="result-pill__label">Passar</span>
+                <strong id="ironInstruction">-</strong>
+              </div>
+              <div class="result-pill">
+                <span class="result-pill__label">Alvejante</span>
+                <strong id="bleachInstruction">-</strong>
+              </div>
+            </div>
+
+            <div class="result-details">
+              <h3>Leitura inicial</h3>
+              <p id="analysisSummary">
+                Resultado simulado para validar a experiência do produto.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
